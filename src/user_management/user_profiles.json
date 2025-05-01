@@ -1,0 +1,12 @@
+{
+    "demo_user": {
+        "name": "Demo User",
+        "registered": true,
+        "location": {"city": "Phoenix", "state": "AZ", "country": "USA", "lat": 33.4484, "lon": -112.074},
+        "date_of_birth": null,
+        "sex": null,
+        "preferences": {"display_tips": true},
+        "facial_data": {"encodings": [], "training_images": []},
+        "snapshots": []
+    }
+}
