@@ -1,6 +1,6 @@
-# Smart Mirror Project
+# Edge AI Smart Mirror
 
-This project is a Python-based smart mirror interface using Raspberry Pi 5 and Hailo-8L AI accelerator. It integrates facial recognition, camera feeds, weather data, and user profile management with support for real-time AI inference using Hailo hardware.
+A Python-based smart mirror interface built on Raspberry Pi 5 and Hailo-8L AI accelerator. Integrates real-time facial recognition, camera feeds, weather data, and user profile management using on-device AI inference — no cloud dependency.
 
 ---
 
@@ -9,17 +9,16 @@ This project is a Python-based smart mirror interface using Raspberry Pi 5 and H
 - Touchscreen or mirrored display UI
 - Dynamic greeting system for unidentified and recognized users
 - Daily facial snapshots and visual logs
-- Weather display based on profile or manual input
+- Weather display based on profile or manual location input
 - Face detection using Hailo-8L with YOLOv5s (person/face model)
 - Custom user profiles with face training and preferences
-- Optional beauty tips feature (future scope)
 
 ---
 
 ## 📁 Project Structure
 
 ```bash
-~/self_discovery
+~/edge_AI_Smart_mirror
 ├── gui/
 │   └── Main_App_Launch.py
 ├── models/
@@ -69,18 +68,17 @@ This project is a Python-based smart mirror interface using Raspberry Pi 5 and H
 ## 🚀 Getting Started
 
 1. Clone the repository
-2. Create virtual environment
-3. Activate and install dependencies:
+2. Create and activate virtual environment:
    ```bash
    python3 -m venv ~/smart_mirror_venv
    source ~/smart_mirror_venv/bin/activate
    pip install -r requirements.txt
    ```
-4. Add symlink for model if needed:
+3. Add symlink for model if needed:
    ```bash
-   ln -s /usr/share/hailo-models/yolov5s_personface_h8l.hef ~/self_discovery/models/hailo/
+   ln -s /usr/share/hailo-models/yolov5s_personface_h8l.hef ~/edge_AI_Smart_mirror/models/hailo/
    ```
-5. Run:
+4. Run:
    ```bash
    python src/camera/camera_interface.py
    ```
@@ -91,4 +89,16 @@ This project is a Python-based smart mirror interface using Raspberry Pi 5 and H
 
 - Camera tested using `Picamera2` with color correction (`RGB888`)
 - Hailo model loading validated with `import_hailo_platform.py`
-- `pyhailort` functionality depends on exact version match with Hailo driver 
+- `pyhailort` functionality depends on exact version match with Hailo driver
+
+---
+
+## 🛠️ Built With
+
+- [Hailo-8L AI HAT](https://hailo.ai) — edge NPU inference
+- [YOLOv5s](https://github.com/ultralytics/yolov5) — person/face detection model
+- Python 3.11 / Raspberry Pi 5 / Picamera2
+
+---
+
+*Part of the [Orbital Edge](https://github.com/justbuild-ai) personal R&D portfolio — exploring edge AI on resource-constrained hardware.*
